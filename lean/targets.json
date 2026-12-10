@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094222-A866-bala-a119370-exponential",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the normalized quadratic equation has a unique solution and that every such solution satisfies Peter Bala’s identity\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\nThe two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.\n\nFor the square-root expression printed in the entry, show that there is a unique $S(x)\\in\\mathbb{Q}[[x]]$ with $S(0)=1$ and\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$\nShow that $(1+x^2)-S(x)$ is divisible by $x$ and that $A(x)=\\frac{(1+x^2)-S(x)}{2x(1+x)}$. Here division first removes the factor $x$ by shifting coefficients and then divides by the unit $2(1+x)$.",
+          "title": "Peter Bala’s exponential formula conjecture for OEIS A119370",
+          "value": "The identity expresses an ordinary generating function specified by a quadratic equation as a formal exponential built from finite binomial-square sums."
+        },
+        "zh": {
+          "statement": "证明上述归一化二次方程有唯一解，且每个这样的解都满足 Peter Bala 提出的恒等式\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\n内外两重求和使用同一个变量 $x$。$L(x)$ 的 $m$ 次系数只由 $1\\le n\\le m$ 的项给出，因此 $L(0)=0$。形式指数 $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ 的 $m$ 次系数只由 $0\\le j\\le m$ 的项给出，其中 $j=0$ 项为 $1$。恒等式要求所有系数相等，包括零次系数。\n\n对条目所列的根式，证明存在唯一的 $S(x)\\in\\mathbb{Q}[[x]]$ 满足 $S(0)=1$ 及\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$\n证明 $(1+x^2)-S(x)$ 可被 $x$ 整除，且 $A(x)=\\frac{(1+x^2)-S(x)}{2x(1+x)}$。此处先通过移位系数除去因子 $x$，再除以可逆元 $2(1+x)$。",
+          "title": "Peter Bala 关于 OEIS A119370 普通生成函数的指数恒等式猜想",
+          "value": "这个恒等式把由二次方程确定的普通生成函数写成由有限二项式系数平方和构成的形式指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A119370, rev. 37. FORMULA, sixth entry, “Conjecture: A(x) = 1 + x*exp(…)”, signed Peter Bala, 10 September 2024. The quadratic is in NAME, the square-root expression is the first FORMULA entry, and EXAMPLE gives the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna created the sequence entry. Peter Bala posed the exponential identity on 10 September 2024. The fixed TrureTuring theorem proves the identity for the unique normalized rational power series and identifies the printed square-root branch.",
+        "revision": "3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
+        "sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96"
+      },
+      "state": "preparing",
+      "target_digest": "80fa94a3549299edc25132a7aa0b479d21d9c3dfeb1df9dd37bd251ca3e89728"
+    }
+  }
 }
