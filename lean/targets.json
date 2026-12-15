@@ -24,6 +24,30 @@
           "value": "这个恒等式把由二次方程确定的普通生成函数写成由有限二项式系数平方和构成的形式指数。"
         }
       },
+      "review": {
+        "boundary_cases": "二项求和保留 k=0 和 k=n，外和起于 n=1，形式指数从 j=0 起。m=0 给 L(0)=0、exp(L)(0)=1 和 A(0)=1。取 S(0)=1 使分子可被 X 整除。",
+        "correspondence": {
+          "conclusion": "源解存在唯一，L 和指数逐次定义，所得指数等式逐系数成立，且正规化根存在唯一并给出所印分支。",
+          "correspondence": "Lean 的 range (n+1)、Icc 1 m 和 range (m+1) 分别给出 0≤k≤n、1≤n≤m 和 0≤j≤m。mk 的 m−n 表达乘 Xⁿ 的移位，分子上的 n+1 表达除去 X 的移位。",
+          "definitions": "目标的有理形式幂级数以 X 为唯一变量。行函数、逐系数的 L、形式指数代入、判别式及分子的系数移位分别对应冻结题面的同名数学对象。",
+          "hypotheses": "A 的常数为 1 并满足源二次式。对根 S 的结论以 S(0)=1 和 S² 为指定判别式为条件。L 的零常数项由构造推出。",
+          "reviewer": "site-review-vdHjhjFR6PQqfBRJ2uM4vWY-UvWgvJwc21A82SkUvfk",
+          "scope": "审查坐标为 A866 的第 2 次修订。结论涵盖 Bala 所印的同变量公式及本题列明的正规化根式。定理依据来自固定来源和固定上游文本。目录重复性结论限于已查快照与检索词。",
+          "source_statement": "冻结 OEIS A119370 第 37 版的 %N 给出二次式，第一条 %F 给出平方根表达式，第六条 %F 是 Bala 的指数猜想，%e 显示首项为 1。冻结 README 第 5–28 行写出了全部待核对内容。"
+        },
+        "dependencies": "源文本以 %I 确认第 37 版。冻结 Target.lean 仅导入 Mathlib。固定 Trureturing result 的六个对应定义与目标同形，依赖其上游形式 Lagrange 系数定理、对数性质和多项式系数的对角特化。 档案第 127–132 行记载连续性供给声明的精确源绑定审计例外。固定 result 的命题和证明正文可直接查读。",
+        "domains": "所有需证明的级数在 Q[[X]] 中，自然数用作次数和有限求和下标。Q[Y][[z]] 只出现在独立推导的辅助构造中。每个系数都用有限代数运算定义。",
+        "evidence": {
+          "audit_sha256": "21550dfc0e3f64ee3f33c301aa815edcab9602a0a2dfdebf2aa255eaeb1638fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d43df16bfd6867ab368cf7b1f58aa038a70522066fd19f518729436f080d3a6"
+        },
+        "nonvacuity": "源二次式能按次数递推构造，L 能按有限和定义，S=P−2X(1+X)A 显式存在。所有正式蕴含均有实例。",
+        "preparer": "site-publication-3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
+        "reviewer": "site-review-vdHjhjFR6PQqfBRJ2uM4vWY-UvWgvJwc21A82SkUvfk",
+        "source_sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96",
+        "target_digest": "80fa94a3549299edc25132a7aa0b479d21d9c3dfeb1df9dd37bd251ca3e89728"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
         "sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "80fa94a3549299edc25132a7aa0b479d21d9c3dfeb1df9dd37bd251ca3e89728"
     }
   }

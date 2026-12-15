@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零次的右侧为 1，一次给 a₁=a₀²=1，二次给 a₂=2a₀a₁+a₀²−a₀=2。",
+      "clause": "normalized-quadratic",
+      "conclusion": "取 a₀=1，逐次定义 aₘ=bₘ₋₁+bₘ₋₂−aₘ₋₂（m≥1），负下标取零。右侧只用已定系数，因此递推给出存在性。对任意两解按 m 归纳，三项取值相同，故逐系数相等。",
+      "definitions": "PowerSeries ℚ 是 Q[[X]]，constantCoeff A 是 [X⁰]A。设 aₘ=[Xᵐ]A，bᵣ=Σᵢ₌₀ʳ aᵢaᵣ₋ᵢ 为 A² 的 r 次系数。",
+      "dependencies": "只使用形式级数乘法的有限卷积、X 乘法的系数移位与系数外延性。上游 source_exists 在固定文件第 49–69 行给出同一构造的形式证明。",
+      "hypotheses": "源谓词同时要求 a₀=1 和 A=1+XA²+X²(A²−A)。OEIS 的 %N 给出等式，%e 展开与 %O 的零起始偏移确定普通生成函数的读取方式。",
+      "nonvacuity": "递推直接构造整条有理数系数列，使后续对任意源解的蕴含有实际实例。",
+      "quantifiers": "在有理系数形式幂级数中存在唯一的 A。目标第 24 行的存在唯一量词以第 5–6 行的谓词为条件。",
+      "scope_and_credit": "二次式和初始数据归于 OEIS A119370，其中条目创建者为 Paul D. Hanna。Bala 的署名对应第六条 %F 的指数恒等式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 给 1，k=n 给 (1+X)ⁿ。g₀=1，但外层从 n=1 起。g₁=2+X，g₂=6+6X+X²。",
+      "clause": "binomial-square-row",
+      "conclusion": "逐项得到 gₙ(X)=Σₖ₌₀ⁿ binom(n,k)²(1+X)ᵏ。以 n−k 作为行内幂指数的倒序写法由 k↦n−k 及二项对称性给出同一个行多项式。若把行内的 1+X 固定为 1，行和变为中心二项系数，L 的二次系数变为 3，故相应 A 的三次系数为 3+2=5。Bala 的 L 的二次系数为 4，故 A 的三次系数为 4+2=6，与 %e 一致。",
+      "definitions": "range (n+1) 包含且仅包含 0 至 n，n.choose k 从自然数嵌入 ℚ 后平方，C 把该有理数嵌入为常数级数。行内 (1+X) 的幂指数为 k。",
+      "dependencies": "使用有限区间、自然数二项式系数、有理数嵌入以及 binom(n,k)=binom(n,n−k)。固定上游第 29–31 行的 row 完全同形。",
+      "hypotheses": "内层和外层共用同一个形式变量 X。二项系数用 n 作为上指标，外层的 X 用 n 作幂指数。",
+      "nonvacuity": "每行是有限有理多项式，g₁ 的一次项已经体现内层变量参与外层系数。",
+      "quantifiers": "Lean 的行函数可取任意自然数 n。Bala 的外层求和实际取 n≥1，每行对自然数 k 从 0 加至 n。",
+      "scope_and_credit": "对应 Peter Bala 于 2024 年 9 月 10 日签署的第六条 %F。A105633 与 A167638 是该行的参照。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时 Icc 1 0 为空。对 m<n 的全称命题，n=0 时前件自动不成立。允许 m=n，保留每行的常数系数贡献。",
+      "clause": "logarithm-local-finiteness",
+      "conclusion": "当 n≤m，乘 Xⁿ 将原来的 m−n 次系数移到 m 次。若 n>m，乘积各项次数至少为 n。由此，mk 定义逐次数等于 Bala 的整个形式和且常数项为零。",
+      "definitions": "第 11–12 行以 mk 构造 L。Icc 1 m 是闭区间，coeff (m−n) 读取移位前的系数，C (1/(n : ℚ)) 乘以有理权重。",
+      "dependencies": "仅用形式级数的系数构造、有限区间与乘 Xⁿ 的移位。上游第 343–344 行还显式给出 n+1 起算形式的 HasSum。",
+      "hypotheses": "实际求和范围确保 n≥1，因此 1/n 有通常的有理数含义。由行的定义，每项是 Xⁿ 乘以一个有理形式级数。",
+      "nonvacuity": "每个 m 只做有限次有理运算。m=1 保留 n=1，得到 [X]L=2。m=2 取 n=1,2，得到 [X²]L=1+3=4。",
+      "quantifiers": "任取 m,n∈ℕ。若 m<n，则第 n 个 Xⁿ 项对 m 次系数贡献为零。实际外层指数候选为 1≤n≤m。",
+      "scope_and_credit": "这是原 %F 的正外层指数和分母的逐系数语义。内层 k 与外层 n 的次序均按原式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 给 L⁰=1，零次贡献为 1。j=m 允许贡献，[Xᵐ]Lᵐ=2ᵐ，包括 m=0。m=0、j>0 的项均消失。",
+      "clause": "exponential-power-bound",
+      "conclusion": "Xʲ 的移位使所有次数小于 j 的系数为零。与 n 的截断合用，每个次数下形成有限的两层计算。",
+      "definitions": "XQ[[X]] 由零常数项的级数组成。写 L=XM 后，Lʲ=XʲMʲ，适用于所有自然数 j。",
+      "dependencies": "使用零常数项与 X 整除的等价、幂的乘法和乘 Xʲ 的移位。上游第 359–362 行以幂级数阶数给出同一推论。",
+      "hypotheses": "第 25 行证明 L(0)=0，所以可以取 M 的系数为 L 的下一位系数。",
+      "nonvacuity": "L 的明确构造给 X 因子且一次系数为 2，因此 j=m 的上端点确实可贡献。",
+      "quantifiers": "任意 m,j∈ℕ，j>m 时 [Xᵐ]Lʲ=0。外层形式指数里幂次 j 的候选为 0≤j≤m。",
+      "scope_and_credit": "这是对 Bala 所写 exp 的形式级数解释。j 表示形式指数展开中的幂次。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时仅 j=0，且 0!=1 和 L⁰=1，所以 exp(L)(0)=1。m=2 时 j=1,2 给 4+2=6。",
+      "clause": "exponential-coefficients",
+      "conclusion": "代入可在每个次数只取有限和。由 j>m 时系数消失，得到 [Xᵐ]exp(L)=Σⱼ₌₀ᵐ [Xᵐ]Lʲ/j!，与冻结 Lean 的右侧逐项相同。",
+      "definitions": "第 14–15 行将形式指数级数 exp ℚ 代入 L。exp ℚ 的 j 次系数为 1/j!，因而每项为 1/j! 乘 Lʲ。",
+      "dependencies": "使用形式代入、指数级数系数和上一条截断。固定上游第 324–337 行给出 HasSum，第 363–365 行证明有限系数式。",
+      "hypotheses": "L 的常数项为零，满足形式代入条件。j! 在 ℚ 中非零。",
+      "nonvacuity": "任意 m 的有限求和都已定义。L∈XQ[[X]] 保证形式指数代入成立。",
+      "quantifiers": "对所有 m∈ℕ 比较形式指数的 m 次系数。range (m+1) 枚举 j=0 至 m。",
+      "scope_and_credit": "形式代入覆盖 Bala 的全体次数，包括作为普通生成函数首项的常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C(0)=1 保证 log C 的零次项为零，Lagrange 公式只需 n≥1。A 等式两边的零次和一次系数均为 1。从源解反求指数时，A−1 可除以 X 且商常数为 1。形式指数与形式对数互逆，所以零常数项指数唯一且等于 log((A−1)/X)。",
+      "clause": "whole-series-identity",
+      "conclusion": "对 n≥1，n[zⁿ]log C=[tⁿ⁻¹]R′(t)R(t)ⁿ⁻¹=[tⁿ]R(t)ⁿ。第二个等号来自 (Rⁿ)′=nR′Rⁿ⁻¹。展开 Rⁿ，在第二因子取 tᵏ、第一因子取 tⁿ⁻ᵏ，得 Σₖ₌₀ⁿ binom(n,k)²Yᵏ。令 D(Σ pₙ(Y)zⁿ)=Σ pₙ(1+X)Xⁿ。次数 m 只用 n≤m，有限卷积证明 D 保持乘法。D 把 zⁱ 的倍数送入 Xⁱ 的倍数，故可逐次数通过 log(C)=Σᵢ≥₁(−1)ⁱ⁻¹(C−1)ⁱ/i。设 B=D(C)，则 log B=L 及 B=(1+XB)(1+(1+X)XB)。形式 exp 和 log 互逆，给 B=exp(L)。置 A*=1+XB，得到 B=A*(1+(1+X)(A*−1))=(1+X)(A*)²−XA*，于是 A*=1+X(A*)²+X²((A*)²−A*)。A*(0)=1，由源解唯一性 A=A*。取任意系数即得第二个结论。",
+      "definitions": "在 Q[Y][[z]] 令 R(t)=(1+t)(1+Yt)。逐次取系数得到唯一 f∈zQ[Y][[z]] 满足 f=zR(f)。令 C=R(f)，于是 f=zC 且 C(0)=1。",
+      "dependencies": "经典 Lagrange–Bürmann、二项定理、局部有限的性质及形式指数与对数互逆。固定上游第 93–197 行先在每个有理数参数下做同一计算，再由多项式外延性提升。第 203–266 行处理 D，第 366–392 行完成特化、反演和源解识别。",
+      "hypotheses": "Lagrange–Bürmann 适用于 R(0)=1、f=zR(f) 和 H(t)=log R(t)。系数环含 ℚ，R(t)−1 的常数项为零，故 H 由形式对数级数定义。",
+      "nonvacuity": "源递推和辅助递推各自构造所用级数。特化给出具有常数项 1 的 B，因而形式对数存在。",
+      "quantifiers": "任取 A∈Q[[X]]，在源谓词成立时得到整个级数等式，并对每个 m∈ℕ 取系数。",
+      "scope_and_credit": "证明覆盖 Bala 的同变量全级数猜想。双变量关系用于推导。Gessel 的 Lagrange 反演是已知工具，Trureturing 的 result 给出具体恒等式和正规化根式的形式证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Δ 的常数项为 1。所印减号分支使用常数项 +1 的 S。常数项为 −1 的平方根会让根式分子的常数项为 2。",
+      "clause": "normalized-square-root",
+      "conclusion": "S(0)=1 且 S²=P²−4Q(PA−QA²)=P²−4Q。若另一根 T 常数项也是 1，则 (T−S)(T+S)=0。T+S 的常数为 2，故它可逆，乘逆元给 T=S。",
+      "definitions": "第 17–18 行定义 Δ=(1+X²)²−4X(1+X)。记 P=1+X²、Q=X(1+X)，并取 S=P−2QA。",
+      "dependencies": "只用二次等式重排、平方展开，以及形式级数的单位判据。固定上游第 268–284 行实现同一证明。",
+      "hypotheses": "源方程等价于 PA−QA²=1。Q(0)=0 且 P(0)=1。",
+      "nonvacuity": "已有独立构造的源解 A，每个这类 A 都给出显式构造的 S。",
+      "quantifiers": "任意正规化源解 A 给出唯一 S∈Q[[X]]，满足 S(0)=1 及指定平方。",
+      "scope_and_credit": "这一约束来自 A119370 第一条 %F 所印根式的正规化。Bala 指数问题在第六条 %F。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分子零次系数为零，一次系数为 2。移位后的级数常数项为 2，乘单位逆元后首项为 1。移位在 Q[[X]] 内实现约去共同因子 X。",
+      "clause": "printed-branch-quotient",
+      "conclusion": "由 P−S=X·(2(1+X)A) 给出整除证人 2(1+X)A。对每个 n，左侧在 n+1 次的系数是该证人在 n 次的系数，所以 mk 恢复整个证人。因 2(1+X) 常数项为 2，乘其逆元后得到 A。",
+      "definitions": "第 20–21 行用 mk 在次数 n 读取分子 n+1 次系数，再乘 (2(1+X))⁻¹。X ∣ F 表示 F 有 X 因子。",
+      "dependencies": "依赖正规化根唯一性、系数移位与单位逆元。冻结文件的 printedBranch 与固定上游第 45–47 行定义同形，第 285–298 行逐项证明商表示。",
+      "hypotheses": "正规化根存在唯一，因此任何满足条件的 S 等于 P−2X(1+X)A。",
+      "nonvacuity": "正规化根由前条构造，整除证人也由源解显式给出。",
+      "quantifiers": "对任意 S∈Q[[X]]，假设 S(0)=1 和 S²=Δ 后，同时得到 X 整除分子及 A 等于正规化商。",
+      "scope_and_credit": "这是 A119370 第一条 %F 所印根式的完整形式意义。与相同源 A 的 Bala 恒等式一起纳入本登记。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d43df16bfd6867ab368cf7b1f58aa038a70522066fd19f518729436f080d3a6",
+  "repository": "lean4human/L4H-20261210-094222-A866-bala-a119370-exponential",
+  "reviewer_operation": "site-review-vdHjhjFR6PQqfBRJ2uM4vWY-UvWgvJwc21A82SkUvfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结 OEIS HTML 的 %I 为 #37 Sep 22 2025 16:00:49，%N 为源二次式，%F 共六条，第一条为根式，第六条是唯一标作 Conjecture 的公式，署名 Peter Bala、Sep 10 2024。%e 与 %O 给出常数项的读取。冻结 README 和 Target.lean 逐条覆盖归一化源解的存在唯一性、n 行的两个端点、外和同变量与正指数、形式指数的零次幂和截断、所有系数的等式，以及唯一的常数项为一的根和合法的分母解释。A105633 与 A167638 是参照。固定档案的本地提交成员关系和上游 result 正文均已查证。固定上游声明还含 L 与 exp(L) 的两条 HasSum，因此投影掉这两个额外合取后覆盖全部冻结目标。已查管理目录第 1845 批的 5091 条及 A119370、BalaA119370、Peter-Bala-exponential 三项公开目录检索只定位到 A866 的登记，公开检索结果为空。同作者的 A229049 系数整性为另一题。第 37 版页面快照已核验，档案所列 oeisdata 固定提交的远端原始字节与登记 #30685 的公开正文仍未取得。 冻结的英文与中文题面共解析出 46 个公式，渲染记录中的警告为空。档案记载的连续性供给声明的登记绑定例外也保留在审查范围说明中。",
+  "source_digest": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96",
+  "target_id": "proposition"
+}
