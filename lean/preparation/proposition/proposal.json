@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$. Let $A(x)$ denote the ordinary generating function of OEIS A119370, specified by $[x^0]A(x)=1$ and the equation\n$$\nA(x)=1+xA(x)^2+x^2\\bigl(A(x)^2-A(x)\\bigr).\n$$",
+      "id": "normalized-quadratic",
+      "lean_fragment": "def balaA119370IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧ A = 1 + X * A ^ 2 + X ^ 2 * (A ^ 2 - A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the normalized quadratic equation has a unique solution and that every such solution satisfies Peter Bala’s identity\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$",
+      "id": "binomial-square-row",
+      "lean_fragment": "noncomputable def balaA119370Row (n : ℕ) : PowerSeries ℚ :=\n  ∑ k ∈ range (n + 1), C ((n.choose k : ℚ) ^ 2) * (1 + X) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\nThe two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.",
+      "id": "logarithm-local-finiteness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, balaA119370IsSourceSeries A) ∧\n  constantCoeff balaA119370Logarithm = 0 ∧\n  (∀ m n : ℕ, m < n → coeff m (C (1 / (n : ℚ)) * balaA119370Row n * X ^ n) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.",
+      "id": "exponential-power-bound",
+      "lean_fragment": "  constantCoeff balaA119370Logarithm = 0 ∧\n  (∀ m n : ℕ, m < n → coeff m (C (1 / (n : ℚ)) * balaA119370Row n * X ^ n) = 0) ∧\n  (∀ m j : ℕ, m < j → coeff m (balaA119370Logarithm ^ j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.",
+      "id": "exponential-coefficients",
+      "lean_fragment": "  (∀ m : ℕ, coeff m (balaA119370FormalExp balaA119370Logarithm) =\n    ∑ j ∈ range (m + 1), (1 / (j.factorial : ℚ)) * coeff m (balaA119370Logarithm ^ j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the normalized quadratic equation has a unique solution and that every such solution satisfies Peter Bala’s identity\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\nThe two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.",
+      "id": "whole-series-identity",
+      "lean_fragment": "  ∀ A : PowerSeries ℚ, balaA119370IsSourceSeries A →\n    A = 1 + X * balaA119370FormalExp balaA119370Logarithm ∧\n    (∀ m : ℕ, coeff m A = coeff m (1 + X * balaA119370FormalExp balaA119370Logarithm)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the square-root expression printed in the entry, show that there is a unique $S(x)\\in\\mathbb{Q}[[x]]$ with $S(0)=1$ and\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$",
+      "id": "normalized-square-root",
+      "lean_fragment": "  ∀ A : PowerSeries ℚ, balaA119370IsSourceSeries A →\n    A = 1 + X * balaA119370FormalExp balaA119370Logarithm ∧\n    (∀ m : ℕ, coeff m A = coeff m (1 + X * balaA119370FormalExp balaA119370Logarithm)) ∧\n    (∃! S : PowerSeries ℚ, constantCoeff S = 1 ∧ S ^ 2 = balaA119370Discriminant) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the square-root expression printed in the entry, show that there is a unique $S(x)\\in\\mathbb{Q}[[x]]$ with $S(0)=1$ and\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$\nShow that $(1+x^2)-S(x)$ is divisible by $x$ and that $A(x)=\\frac{(1+x^2)-S(x)}{2x(1+x)}$. Here division first removes the factor $x$ by shifting coefficients and then divides by the unit $2(1+x)$.",
+      "id": "printed-branch-quotient",
+      "lean_fragment": "    (∃! S : PowerSeries ℚ, constantCoeff S = 1 ∧ S ^ 2 = balaA119370Discriminant) ∧\n    ∀ S : PowerSeries ℚ, constantCoeff S = 1 → S ^ 2 = balaA119370Discriminant →\n      X ∣ (1 + X ^ 2) - S ∧ A = balaA119370PrintedBranch S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
+  "reading": {
+    "en": {
+      "contribution": "The target states the unique normalized quadratic solution, the bounds that define the formal logarithm and exponential coefficient by coefficient, the whole-series identity, and the normalized branch of the printed square root.",
+      "credit": "Paul D. Hanna created the sequence entry. Peter Bala signed the exponential conjecture on 10 September 2024. The pinned Trureturing result proves the identity and the normalized branch.",
+      "motivation": "OEIS A119370 gives a quadratic for its ordinary generating function. Bala’s formula expresses the same series through binomial squares evaluated in the generating variable.",
+      "statement": "Show that the normalized quadratic equation has a unique solution and that every such solution satisfies Peter Bala’s identity\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\nThe two sums use the same variable $x$. The series $L(x)$ receives contributions in degree $m$ only from terms with $1\\le n\\le m$. In particular $L(0)=0$, so $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ is a formal series whose degree-$m$ coefficient uses $0\\le j\\le m$. The term $j=0$ is $1$. The identity is an equality of all coefficients, including degree zero.\n\nFor the square-root expression printed in the entry, show that there is a unique $S(x)\\in\\mathbb{Q}[[x]]$ with $S(0)=1$ and\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$\nShow that $(1+x^2)-S(x)$ is divisible by $x$ and that $A(x)=\\frac{(1+x^2)-S(x)}{2x(1+x)}$. Here division first removes the factor $x$ by shifting coefficients and then divides by the unit $2(1+x)$.",
+      "title": "Peter Bala’s exponential formula conjecture for OEIS A119370"
+    },
+    "zh": {
+      "contribution": "目标陈述正规化二次方程的唯一解、对数和指数的逐次数截断、整级数恒等式以及条目所印平方根的正规化分支。",
+      "credit": "Paul D. Hanna 创建数列条目。Peter Bala 于 2024 年 9 月 10 日署名提出指数猜想。固定版本的 Trureturing 定理证明了恒等式和正规化根式。",
+      "motivation": "OEIS A119370 用二次方程给出普通生成函数。Bala 的公式用同一形式变量上的二项式系数平方和描述该级数。",
+      "statement": "证明上述归一化二次方程有唯一解，且每个这样的解都满足 Peter Bala 提出的恒等式\n$$\nA(x)=1+x\\exp\\bigl(L(x)\\bigr),\\qquad\nL(x)=\\sum_{n\\ge1}\\frac{x^n g_n(x)}{n},\\qquad\ng_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}^{2}(1+x)^k.\n$$\n内外两重求和使用同一个变量 $x$。$L(x)$ 的 $m$ 次系数只由 $1\\le n\\le m$ 的项给出，因此 $L(0)=0$。形式指数 $\\exp(L)=\\sum_{j\\ge0}L^j/j!$ 的 $m$ 次系数只由 $0\\le j\\le m$ 的项给出，其中 $j=0$ 项为 $1$。恒等式要求所有系数相等，包括零次系数。\n\n对条目所列的根式，证明存在唯一的 $S(x)\\in\\mathbb{Q}[[x]]$ 满足 $S(0)=1$ 及\n$$\nS(x)^2=(1+x^2)^2-4x(1+x).\n$$\n证明 $(1+x^2)-S(x)$ 可被 $x$ 整除，且 $A(x)=\\frac{(1+x^2)-S(x)}{2x(1+x)}$。此处先通过移位系数除去因子 $x$，再除以可逆元 $2(1+x)$。",
+      "title": "Peter Bala 关于 OEIS A119370 普通生成函数的指数恒等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094222-A866-bala-a119370-exponential",
+  "review_scope": {
+    "boundary_cases": "二项求和保留 k=0 和 k=n，外和起于 n=1，形式指数从 j=0 起。m=0 给 L(0)=0、exp(L)(0)=1 和 A(0)=1。取 S(0)=1 使分子可被 X 整除。",
+    "correspondence": {
+      "conclusion": "源解存在唯一，L 和指数逐次定义，所得指数等式逐系数成立，且正规化根存在唯一并给出所印分支。",
+      "correspondence": "Lean 的 range (n+1)、Icc 1 m 和 range (m+1) 分别给出 0≤k≤n、1≤n≤m 和 0≤j≤m。mk 的 m−n 表达乘 Xⁿ 的移位，分子上的 n+1 表达除去 X 的移位。",
+      "definitions": "目标的有理形式幂级数以 X 为唯一变量。行函数、逐系数的 L、形式指数代入、判别式及分子的系数移位分别对应冻结题面的同名数学对象。",
+      "hypotheses": "A 的常数为 1 并满足源二次式。对根 S 的结论以 S(0)=1 和 S² 为指定判别式为条件。L 的零常数项由构造推出。",
+      "reviewer": "site-review-vdHjhjFR6PQqfBRJ2uM4vWY-UvWgvJwc21A82SkUvfk",
+      "scope": "审查坐标为 A866 的第 2 次修订。结论涵盖 Bala 所印的同变量公式及本题列明的正规化根式。定理依据来自固定来源和固定上游文本。目录重复性结论限于已查快照与检索词。",
+      "source_statement": "冻结 OEIS A119370 第 37 版的 %N 给出二次式，第一条 %F 给出平方根表达式，第六条 %F 是 Bala 的指数猜想，%e 显示首项为 1。冻结 README 第 5–28 行写出了全部待核对内容。"
+    },
+    "dependencies": "源文本以 %I 确认第 37 版。冻结 Target.lean 仅导入 Mathlib。固定 Trureturing result 的六个对应定义与目标同形，依赖其上游形式 Lagrange 系数定理、对数性质和多项式系数的对角特化。 档案第 127–132 行记载连续性供给声明的精确源绑定审计例外。固定 result 的命题和证明正文可直接查读。",
+    "domains": "所有需证明的级数在 Q[[X]] 中，自然数用作次数和有限求和下标。Q[Y][[z]] 只出现在独立推导的辅助构造中。每个系数都用有限代数运算定义。",
+    "nonvacuity": "源二次式能按次数递推构造，L 能按有限和定义，S=P−2X(1+X)A 显式存在。所有正式蕴含均有实例。",
+    "preparer": "site-publication-3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
+    "reviewer": "site-review-vdHjhjFR6PQqfBRJ2uM4vWY-UvWgvJwc21A82SkUvfk",
+    "source_sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96",
+    "target_digest": "80fa94a3549299edc25132a7aa0b479d21d9c3dfeb1df9dd37bd251ca3e89728"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A119370, rev. 37. FORMULA, sixth entry, “Conjecture: A(x) = 1 + x*exp(…)”, signed Peter Bala, 10 September 2024. The quadratic is in NAME, the square-root expression is the first FORMULA entry, and EXAMPLE gives the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna created the sequence entry. Peter Bala posed the exponential identity on 10 September 2024. The fixed TrureTuring theorem proves the identity for the unique normalized rational power series and identifies the printed square-root branch.",
+    "revision": "3596ce25700c5c62ecb0dbc96584db4867e1ccf6",
+    "sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96"
+  },
+  "source_digest": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96",
+  "sources": {
+    "README.md": {
+      "sha256": "13f3f84104ec568b637fbf9acded4e6b1d2de486d01b0f2ab4fd32456628aa96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries Finset\n\ndef balaA119370IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧ A = 1 + X * A ^ 2 + X ^ 2 * (A ^ 2 - A)\n\nnoncomputable def balaA119370Row (n : ℕ) : PowerSeries ℚ :=\n  ∑ k ∈ range (n + 1), C ((n.choose k : ℚ) ^ 2) * (1 + X) ^ k\n\nnoncomputable def balaA119370Logarithm : PowerSeries ℚ :=\n  mk fun m => ∑ n ∈ Icc 1 m, (1 / (n : ℚ)) * coeff (m - n) (balaA119370Row n)\n\nnoncomputable def balaA119370FormalExp (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  (exp ℚ).subst f\n\nnoncomputable def balaA119370Discriminant : PowerSeries ℚ :=\n  (1 + X ^ 2) ^ 2 - 4 * X * (1 + X)\n\nnoncomputable def balaA119370PrintedBranch (S : PowerSeries ℚ) : PowerSeries ℚ :=\n  (mk fun n => coeff (n + 1) ((1 + X ^ 2) - S)) * (2 * (1 + X))⁻¹\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, balaA119370IsSourceSeries A) ∧\n  constantCoeff balaA119370Logarithm = 0 ∧\n  (∀ m n : ℕ, m < n → coeff m (C (1 / (n : ℚ)) * balaA119370Row n * X ^ n) = 0) ∧\n  (∀ m j : ℕ, m < j → coeff m (balaA119370Logarithm ^ j) = 0) ∧\n  (∀ m : ℕ, coeff m (balaA119370FormalExp balaA119370Logarithm) =\n    ∑ j ∈ range (m + 1), (1 / (j.factorial : ℚ)) * coeff m (balaA119370Logarithm ^ j)) ∧\n  ∀ A : PowerSeries ℚ, balaA119370IsSourceSeries A →\n    A = 1 + X * balaA119370FormalExp balaA119370Logarithm ∧\n    (∀ m : ℕ, coeff m A = coeff m (1 + X * balaA119370FormalExp balaA119370Logarithm)) ∧\n    (∃! S : PowerSeries ℚ, constantCoeff S = 1 ∧ S ^ 2 = balaA119370Discriminant) ∧\n    ∀ S : PowerSeries ℚ, constantCoeff S = 1 → S ^ 2 = balaA119370Discriminant →\n      X ∣ (1 + X ^ 2) - S ∧ A = balaA119370PrintedBranch S\n",
+    "state": "preparing",
+    "target_digest": "80fa94a3549299edc25132a7aa0b479d21d9c3dfeb1df9dd37bd251ca3e89728"
+  },
+  "target_id": "proposition"
+}
